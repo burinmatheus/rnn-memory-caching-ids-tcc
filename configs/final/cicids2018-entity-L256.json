@@ -1,0 +1,127 @@
+{
+  "development_limits": {
+    "max_eval_batches": null,
+    "max_train_batches": null,
+    "rows_per_file": null
+  },
+  "evaluation": {
+    "batch_size": 1024,
+    "benchmark_passes": 3,
+    "cache_inspection": false,
+    "latency_scope": "forward_batch",
+    "precision": "float32",
+    "quantile_min_batches": {
+      "p50": 20,
+      "p95": 200,
+      "p99": 1000
+    },
+    "threshold": 0.5,
+    "warmup_batches": 10
+  },
+  "experiment_kind": "final",
+  "model": {
+    "dropout": 0.1,
+    "gate_size": 64,
+    "hidden_size": 128,
+    "mc_architecture_version": "gru_mc_state_key_gate_v2",
+    "num_layers": 1,
+    "segment_size": 64
+  },
+  "models": [
+    "gru",
+    "gru_mc"
+  ],
+  "preprocessing": {
+    "chunk_rows": 100000,
+    "drop_all_missing_train": true,
+    "drop_constant_train": true,
+    "drop_identifiers": true,
+    "drop_ports": true,
+    "imputation": "train_median",
+    "invalid_to_missing": true,
+    "output_dtype": "float32",
+    "scaler": "standard",
+    "schema": "cicids2018_improved_v1"
+  },
+  "reproducibility": {
+    "cpu_threads": 1,
+    "cudnn_benchmark": false,
+    "determinism": "strict",
+    "num_workers": 0,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "runtime": {
+    "checkpoints_root": "checkpoints",
+    "context_placement": "auto",
+    "device": "auto",
+    "results_root": "results"
+  },
+  "schema_version": 1,
+  "sequence": {
+    "history": "file",
+    "key": "destination_host",
+    "length": 256,
+    "stride": 1,
+    "train_stride": 32
+  },
+  "source": {
+    "download_url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CSECICIDS2018_improved.zip",
+    "encoding": "utf-8",
+    "inventory": "data/raw/CSECICIDS2018-improved/source-inventory.json",
+    "kind": "cicids2018_improved",
+    "label_map": "data/raw/CSECICIDS2018-improved/label-map.json",
+    "root": "data/raw/CSECICIDS2018-improved",
+    "temporal_evidence": "data/raw/CSECICIDS2018-improved/temporal-evidence.json",
+    "variant": "DistriNet_CNS2022_improved"
+  },
+  "split": {
+    "pattern": [
+      "train",
+      "train",
+      "train",
+      "train",
+      "train",
+      "gap",
+      "validation",
+      "gap",
+      "test",
+      "gap"
+    ],
+    "segment_seconds": 300,
+    "strategy": "blocked_temporal_segments_v1"
+  },
+  "tracking": {
+    "mode": "online",
+    "profile": "configs/tracking/local.json"
+  },
+  "training": {
+    "batch_size": 128,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_every_epochs": 1,
+    "class_weight": "train_sequence_negatives_over_positives",
+    "early_stopping": {
+      "enabled": true,
+      "min_delta": 0,
+      "patience": 5
+    },
+    "eps": 1e-08,
+    "gradient_clip_norm": 1,
+    "learning_rate": 0.001,
+    "loss": "bce_with_logits",
+    "max_epochs": 20,
+    "optimizer": "adamw",
+    "selection": {
+      "direction": "max",
+      "metric": "pr_auc",
+      "tie": "earliest_epoch"
+    },
+    "weight_decay": 0.01
+  }
+}

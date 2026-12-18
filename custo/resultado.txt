@@ -1,0 +1,95 @@
+## Por experimento (todas as execucoes finais)
+1 ['Tesla T4', 'cpu'] base: n=10 falhas=1 1.47h $0.45 mc: n=9 falhas=0 1.77h $0.58
+2 ['NVIDIA L4', 'Tesla T4'] base: n=18 falhas=0 3.49h $2.47 mc: n=19 falhas=1 3.85h $2.73 aux: n=6 falhas=0 0.79h $0.63
+3 ['NVIDIA L4'] base: n=9 falhas=0 7.05h $5.67 mc: n=9 falhas=0 5.70h $4.58
+4 ['NVIDIA L4'] base: n=9 falhas=0 5.08h $4.09 mc: n=9 falhas=0 4.66h $3.75
+5 ['NVIDIA L4'] base: n=9 falhas=0 1.54h $1.24 mc: n=9 falhas=1 1.61h $1.29 aux: n=15 falhas=0 3.39h $2.73
+6 ['NVIDIA L4'] base: n=24 falhas=0 2.32h $1.87 mc: n=24 falhas=0 2.43h $1.96
+7 ['NVIDIA L4'] base: n=12 falhas=1 5.36h $4.32 mc: n=12 falhas=0 5.52h $4.44
+8 ['NVIDIA L4'] base: n=9 falhas=2 1.38h $1.11 mc: n=9 falhas=0 1.52h $1.23 aux: n=12 falhas=0 1.45h $1.17
+9 ['NVIDIA L4'] base: n=18 falhas=0 2.83h $2.28
+10 ['NVIDIA L4'] mc: n=18 falhas=0 2.99h $2.40
+11 ['NVIDIA L4'] base: n=20 falhas=2 5.92h $4.76 mc: n=18 falhas=0 6.14h $4.94
+GPU total 76.98h $60.70 n=294 | CPU 1.28h n=13
+base GPU 35.83h $28.25 n=131 falhas 5
+mc GPU 35.53h $27.92 n=130 falhas 2
+aux GPU 5.63h $4.53 n=33 falhas 0
+falhas: [(2, 'cicids-entity-L256/cicids-entity-L256-mc-42', 'interrupted', '5', 0.09), (1, 'cicids-reference-L16/final-gru-42', 'failed', '0', 0.0), (5, 'ctu009/grid009-L4096/grid009-L4096-rnn_mc-44', 'failed', '27', 0.35), (8, 'ctu010/design3/grid010-L1024/grid010-L1024-rnn-44', 'failed', '28', 0.09), (8, 'ctu010/design3/grid010-L4096/grid010-L4096-rnn-42', 'failed', '26', 0.3), (7, 'probe013/probe013-L4096/probe013-L4096-gru-42', 'failed', '57', 0.68), (11, 'probe015/probe015-K16/probe015-K16-gru-45', 'failed', '53', 0.65), (11, 'probe015/probe015-K4/probe015-K4-gru-43', 'interrupted', '27', 0.09)]
+
+## Par MC vs base, execucoes validas em GPU
+pareados 1-8,11: base n=108 31.19h $24.52 ep=3514 | mc n=110 32.10h $25.18 ep=3630 | dif $+0.66 (+2.7%)
+9 vs 10: base n=18 2.83h $2.28 ep=540 | mc n=18 2.99h $2.40 ep=540 | dif $+0.13 (+5.5%)
+exp 1: base n=3 0.86h $0.45 ep=34 | mc n=3 1.10h $0.58 ep=40 | dif $+0.13 (+28.6%)
+exp 2: base n=18 3.49h $2.47 ep=326 | mc n=18 3.76h $2.68 ep=316 | dif $+0.21 (+8.7%)
+exp 3: base n=9 7.05h $5.67 ep=136 | mc n=9 5.70h $4.58 ep=113 | dif $-1.09 (-19.2%)
+exp 4: base n=9 5.08h $4.09 ep=161 | mc n=9 4.66h $3.75 ep=131 | dif $-0.34 (-8.2%)
+exp 5: base n=9 1.54h $1.24 ep=270 | mc n=8 1.26h $1.01 ep=240 | dif $-0.23 (-18.5%)
+exp 6: base n=24 2.32h $1.87 ep=720 | mc n=24 2.43h $1.96 ep=720 | dif $+0.09 (+4.9%)
+exp 7: base n=11 4.69h $3.77 ep=660 | mc n=12 5.52h $4.44 ep=720 | dif $+0.67 (+17.8%)
+exp 8: base n=7 0.99h $0.80 ep=210 | mc n=9 1.52h $1.23 ep=270 | dif $+0.43 (+54.0%)
+exp 11: base n=18 5.18h $4.17 ep=997 | mc n=18 6.14h $4.94 ep=1080 | dif $+0.78 (+18.6%)
+
+## Tempo por epoca, MC/base, mesma GPU e mesma configuracao (execucoes validas)
+('9/10', 'lr1e-4-L1024', 'rnn', 'NVIDIA L4') base 11.2s/ep mc 12.2s/ep MC/base 1.084
+('9/10', 'lr1e-4-L256', 'rnn', 'NVIDIA L4') base 4.0s/ep mc 5.1s/ep MC/base 1.259
+('9/10', 'lr1e-4-L4096', 'rnn', 'NVIDIA L4') base 41.4s/ep mc 42.4s/ep MC/base 1.024
+('9/10', 'lr3e-4-L1024', 'rnn', 'NVIDIA L4') base 11.2s/ep mc 12.2s/ep MC/base 1.092
+('9/10', 'lr3e-4-L256', 'rnn', 'NVIDIA L4') base 4.0s/ep mc 5.2s/ep MC/base 1.286
+('9/10', 'lr3e-4-L4096', 'rnn', 'NVIDIA L4') base 41.3s/ep mc 42.3s/ep MC/base 1.024
+(1, 'cicids-reference-L256', 'gru', 'Tesla T4') base 90.3s/ep mc 99.2s/ep MC/base 1.099
+(11, 'probe015-K1', 'gru', 'NVIDIA L4') base 3.6s/ep mc 4.2s/ep MC/base 1.166
+(11, 'probe015-K16', 'gru', 'NVIDIA L4') base 44.2s/ep mc 44.9s/ep MC/base 1.015
+(11, 'probe015-K4', 'gru', 'NVIDIA L4') base 11.8s/ep mc 12.4s/ep MC/base 1.051
+(2, 'cicids-embargo-60s-L1', 'gru', 'NVIDIA L4') base 19.0s/ep mc 22.9s/ep MC/base 1.207
+(2, 'cicids-embargo-L1', 'gru', 'Tesla T4') base 26.1s/ep mc 31.2s/ep MC/base 1.194
+(2, 'cicids-entity-60s-L256', 'gru', 'NVIDIA L4') base 40.9s/ep mc 45.6s/ep MC/base 1.115
+(2, 'cicids-entity-L256', 'gru', 'NVIDIA L4') base 49.7s/ep mc 55.9s/ep MC/base 1.124
+(2, 'cicids-entity-L256', 'gru', 'Tesla T4') sem par ['base']
+(2, 'cicids-global-embargo-60s-L256', 'gru', 'NVIDIA L4') base 50.6s/ep mc 56.1s/ep MC/base 1.109
+(2, 'cicids-global-embargo-L256', 'gru', 'Tesla T4') base 70.7s/ep mc 77.0s/ep MC/base 1.089
+(3, 'cicids2018-embargo-L1', 'gru', 'NVIDIA L4') base 59.2s/ep mc 77.5s/ep MC/base 1.309
+(3, 'cicids2018-entity-L256', 'gru', 'NVIDIA L4') base 247.8s/ep mc 271.2s/ep MC/base 1.095
+(3, 'cicids2018-global-embargo-L256', 'gru', 'NVIDIA L4') base 271.2s/ep mc 300.3s/ep MC/base 1.107
+(4, 'cicids2018-rnn-embargo-L1', 'rnn', 'NVIDIA L4') base 53.8s/ep mc 68.8s/ep MC/base 1.278
+(4, 'cicids2018-rnn-entity-L256', 'rnn', 'NVIDIA L4') base 136.7s/ep mc 159.2s/ep MC/base 1.165
+(4, 'cicids2018-rnn-global-embargo-L256', 'rnn', 'NVIDIA L4') base 145.0s/ep mc 164.7s/ep MC/base 1.136
+(5, 'grid009-L1024', 'rnn', 'NVIDIA L4') base 12.2s/ep mc 13.5s/ep MC/base 1.106
+(5, 'grid009-L256', 'rnn', 'NVIDIA L4') base 4.5s/ep mc 5.8s/ep MC/base 1.292
+(5, 'grid009-L4096', 'rnn', 'NVIDIA L4') base 45.0s/ep mc 46.5s/ep MC/base 1.034
+(6, 'probe007-L1024', 'gru', 'NVIDIA L4') base 11.2s/ep mc 11.7s/ep MC/base 1.042
+(6, 'probe007-L1024', 'rnn', 'NVIDIA L4') base 6.6s/ep mc 7.1s/ep MC/base 1.082
+(6, 'probe007-L256', 'gru', 'NVIDIA L4') base 3.3s/ep mc 3.9s/ep MC/base 1.182
+(6, 'probe007-L256', 'rnn', 'NVIDIA L4') base 2.1s/ep mc 2.7s/ep MC/base 1.264
+(6, 'probe007-L4096', 'gru', 'NVIDIA L4') base 42.5s/ep mc 43.2s/ep MC/base 1.017
+(6, 'probe007-L4096', 'rnn', 'NVIDIA L4') base 24.2s/ep mc 24.8s/ep MC/base 1.025
+(6, 'probe007-L64', 'gru', 'NVIDIA L4') base 1.6s/ep mc 2.1s/ep MC/base 1.319
+(6, 'probe007-L64', 'rnn', 'NVIDIA L4') base 1.3s/ep mc 1.8s/ep MC/base 1.346
+(7, 'probe013-L1024', 'gru', 'NVIDIA L4') base 11.3s/ep mc 11.8s/ep MC/base 1.050
+(7, 'probe013-L4096', 'gru', 'NVIDIA L4') base 42.7s/ep mc 43.4s/ep MC/base 1.017
+(8, 'grid010-L1024', 'rnn', 'NVIDIA L4') base 11.3s/ep mc 12.5s/ep MC/base 1.100
+(8, 'grid010-L256', 'rnn', 'NVIDIA L4') base 4.1s/ep mc 5.2s/ep MC/base 1.272
+(8, 'grid010-L4096', 'rnn', 'NVIDIA L4') base 41.9s/ep mc 43.3s/ep MC/base 1.034
+exp 9/10 MC/base por epoca: 1.02 a 1.29
+exp 1 MC/base por epoca: 1.10 a 1.10
+exp 11 MC/base por epoca: 1.01 a 1.17
+exp 2 MC/base por epoca: 1.09 a 1.21
+exp 3 MC/base por epoca: 1.09 a 1.31
+exp 4 MC/base por epoca: 1.14 a 1.28
+exp 5 MC/base por epoca: 1.03 a 1.29
+exp 6 MC/base por epoca: 1.02 a 1.35
+exp 7 MC/base por epoca: 1.02 a 1.05
+exp 8 MC/base por epoca: 1.03 a 1.27
+geral 1.01 a 1.35, mediana 1.11
+
+## Pares casados (configuracao + semente + GPU, ambas validas)
+1: pares=3 base 0.86h $0.45 ep=34 | mc 1.10h $0.58 ep=40 | custo +28.6% epocas +17.6%
+11: pares=18 base 5.18h $4.17 ep=997 | mc 6.14h $4.94 ep=1080 | custo +18.6% epocas +8.3%
+2: pares=17 base 3.24h $2.34 ep=310 | mc 3.71h $2.64 ep=313 | custo +12.9% epocas +1.0%
+3: pares=9 base 7.05h $5.67 ep=136 | mc 5.70h $4.58 ep=113 | custo -19.2% epocas -16.9%
+4: pares=9 base 5.08h $4.09 ep=161 | mc 4.66h $3.75 ep=131 | custo -8.2% epocas -18.6%
+5: pares=8 base 1.17h $0.94 ep=240 | mc 1.26h $1.01 ep=240 | custo +7.8% epocas +0.0%
+6: pares=24 base 2.32h $1.87 ep=720 | mc 2.43h $1.96 ep=720 | custo +4.9% epocas +0.0%
+7: pares=11 base 4.69h $3.77 ep=660 | mc 4.80h $3.86 ep=660 | custo +2.4% epocas +0.0%
+8: pares=7 base 0.99h $0.80 ep=210 | mc 1.06h $0.85 ep=210 | custo +7.2% epocas +0.0%
+9/10: pares=18 base 2.83h $2.28 ep=540 | mc 2.99h $2.40 ep=540 | custo +5.5% epocas +0.0%
+todos: pares=124 base 33.39h $26.37 ep=4008 | mc 33.84h $26.59 ep=4047 | custo +0.8% epocas +1.0%

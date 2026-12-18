@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "experiment_kind": "final",
+  "probe": {
+    "length": 256,
+    "pairs": {
+      "train": 16384,
+      "validation": 4096,
+      "test": 8192
+    },
+    "generation_seed": 7007,
+    "partition_rule": "capture_day_index_mod5_v1",
+    "background": {
+      "source_partition": "train",
+      "label": "benign",
+      "key": "destination_host"
+    },
+    "triggers": {
+      "source_partition": "train",
+      "attempted": false,
+      "min_family_rows": 1000,
+      "bucket_split": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "family_sampling": "uniform"
+    }
+  },
+  "preparation": {
+    "portable_identity_sha256": "9385b74dd4898b7dd8b2fa09123563101246258f80783f8979563f4112ec9c48",
+    "preparation_hash": "71c99adf5a356b5589eabbe9590a828b0e0cd7f48c8e55567c813994658d6f1c"
+  },
+  "models": [
+    "gru",
+    "gru_mc",
+    "rnn",
+    "rnn_mc"
+  ],
+  "model": {
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "segment_size": 64,
+    "gate_size": 64,
+    "mc_architecture_versions": {
+      "gru_mc": "gru_mc_state_key_gate_v2",
+      "rnn_mc": "rnn_mc_state_key_gate_v2"
+    }
+  },
+  "training": {
+    "optimizer": "adamw",
+    "learning_rate": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "loss": "bce_with_logits",
+    "class_weight": "train_negatives_over_positives",
+    "gradient_clip_norm": 1,
+    "batch_size": 128,
+    "max_epochs": 30,
+    "checkpoint_every_epochs": 1,
+    "selection": {
+      "metric": "pr_auc",
+      "direction": "max",
+      "tie": "earliest_epoch"
+    },
+    "early_stopping": {
+      "enabled": false
+    }
+  },
+  "learning_criterion": {
+    "metric": "validation_pr_auc",
+    "threshold": 0.9,
+    "seeds_required": 2
+  },
+  "evaluation": {
+    "batch_size": 128,
+    "threshold": 0.5,
+    "benchmark_passes": 3,
+    "warmup_batches": 10,
+    "latency_scope": "forward_batch",
+    "precision": "float32",
+    "quantile_min_batches": {
+      "p50": 20,
+      "p95": 200,
+      "p99": 1000
+    }
+  },
+  "reproducibility": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "determinism": "strict",
+    "cudnn_benchmark": false,
+    "cpu_threads": 1,
+    "num_workers": 0
+  },
+  "development_limits": {
+    "max_train_batches": null
+  },
+  "runtime": {
+    "results_root": "results/probe007",
+    "checkpoints_root": "checkpoints/probe007",
+    "scratch_root": "data/processed/probe007",
+    "context_placement": "auto",
+    "device": "auto"
+  },
+  "tracking": {
+    "mode": "disabled"
+  }
+}

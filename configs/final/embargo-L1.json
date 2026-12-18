@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "experiment_kind": "final",
+  "source": {
+    "kind": "cicids2017",
+    "variant": "GeneratedLabelledFlows",
+    "root": "data/raw/CICIDS2017-GeneratedLabelledFlows",
+    "inventory": "data/raw/CICIDS2017-GeneratedLabelledFlows/source-inventory.json",
+    "temporal_evidence": "data/raw/CICIDS2017-GeneratedLabelledFlows/temporal-evidence.json",
+    "encoding": "utf-8-sig"
+  },
+  "split": {
+    "strategy": "blocked_temporal_segments_v1",
+    "segment_seconds": 300,
+    "pattern": [
+      "train",
+      "train",
+      "train",
+      "train",
+      "train",
+      "gap",
+      "validation",
+      "gap",
+      "test",
+      "gap"
+    ]
+  },
+  "preprocessing": {
+    "schema": "cicids2017_numeric_v2",
+    "drop_identifiers": true,
+    "drop_ports": true,
+    "invalid_to_missing": true,
+    "drop_all_missing_train": true,
+    "imputation": "train_median",
+    "drop_constant_train": true,
+    "scaler": "standard",
+    "chunk_rows": 100000,
+    "output_dtype": "float32"
+  },
+  "sequence": {
+    "length": 1,
+    "stride": 1,
+    "train_stride": 8,
+    "key": "global",
+    "history": "file"
+  },
+  "models": [
+    "gru",
+    "gru_mc"
+  ],
+  "model": {
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "segment_size": 64,
+    "gate_size": 64,
+    "mc_architecture_version": "gru_mc_state_key_gate_v2"
+  },
+  "training": {
+    "batch_size": 128,
+    "max_epochs": 30,
+    "optimizer": "adamw",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "loss": "bce_with_logits",
+    "class_weight": "train_sequence_negatives_over_positives",
+    "gradient_clip_norm": 1,
+    "early_stopping": {
+      "enabled": true,
+      "patience": 5,
+      "min_delta": 0
+    },
+    "selection": {
+      "metric": "pr_auc",
+      "direction": "max",
+      "tie": "earliest_epoch"
+    },
+    "checkpoint_every_epochs": 1
+  },
+  "evaluation": {
+    "batch_size": 128,
+    "threshold": 0.5,
+    "warmup_batches": 10,
+    "benchmark_passes": 3,
+    "cache_inspection": false,
+    "precision": "float32",
+    "latency_scope": "forward_batch",
+    "quantile_min_batches": {
+      "p50": 20,
+      "p95": 200,
+      "p99": 1000
+    }
+  },
+  "reproducibility": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "determinism": "strict",
+    "num_workers": 0,
+    "cudnn_benchmark": false,
+    "cpu_threads": 1
+  },
+  "runtime": {
+    "device": "auto",
+    "results_root": "results",
+    "checkpoints_root": "checkpoints"
+  },
+  "tracking": {
+    "mode": "online",
+    "profile": "configs/tracking/local.json"
+  },
+  "development_limits": {
+    "rows_per_file": null,
+    "max_train_batches": null,
+    "max_eval_batches": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "experiment_kind": "final",
+  "admission_identity": {
+    "admission_hash": "ac911aa2351b7ad077c828e86add44f284f13a8b9b4acd58430c7a341b2f1215",
+    "partition_hash": "6a3202055463fbad5572206cc868b090032da42be5d6619564fb7c47f17ed4d8",
+    "labels_hash": "58ed095d7641c838d8b668aeab791427fb7549515f75e210f2d5f6e490ef044f",
+    "preprocessor_hash": "908350c7b47fbbc19fc31aadc246e33271dba3b3dd6ec30a39dd05eecb856ee7"
+  },
+  "models": [
+    "rnn",
+    "rnn_mc"
+  ],
+  "model": {
+    "length": 4096,
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "segment_size": 64,
+    "gate_size": 64,
+    "mc_architecture_version": "rnn_mc_state_key_gate_v2"
+  },
+  "training": {
+    "optimizer": "adamw",
+    "learning_rate": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "loss": "bce_with_logits",
+    "class_weight": 1.0,
+    "gradient_clip_norm": 1,
+    "batch_size": 128,
+    "batches_per_epoch": 256,
+    "sampling": "balanced_with_replacement",
+    "max_epochs": 30,
+    "checkpoint_every_epochs": 1,
+    "selection": {
+      "metric": "pr_auc",
+      "direction": "max",
+      "tie": "earliest_epoch",
+      "validation_sample": {
+        "benign": 100000,
+        "seed": 9009
+      }
+    },
+    "early_stopping": {
+      "enabled": false
+    }
+  },
+  "evaluation": {
+    "batch_size": 128,
+    "threshold": 0.5,
+    "benchmark_passes": 3,
+    "warmup_batches": 10,
+    "latency_scope": "forward_batch",
+    "precision": "float32",
+    "quantile_min_batches": {
+      "p50": 20,
+      "p95": 200,
+      "p99": 1000
+    }
+  },
+  "reproducibility": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "determinism": "strict",
+    "cudnn_benchmark": false,
+    "cpu_threads": 1,
+    "num_workers": 0
+  },
+  "gate": {
+    "ceiling_pr_auc": 0.99,
+    "seeds_required": 2,
+    "min_median_distance": 64,
+    "reach_length": 4096,
+    "min_reach_fraction": 0.5,
+    "decision_sha256": "b5b3852da8545516ab6269f49495a6540771a8d881065288067d7aa0cacd3a4b"
+  },
+  "development_limits": {
+    "max_train_batches": null
+  },
+  "runtime": {
+    "results_root": "results/ctu010/design3",
+    "checkpoints_root": "checkpoints/ctu010/design3",
+    "scratch_root": "data/processed/ctu010",
+    "context_placement": "auto",
+    "device": "auto"
+  },
+  "tracking": {
+    "mode": "disabled"
+  }
+}

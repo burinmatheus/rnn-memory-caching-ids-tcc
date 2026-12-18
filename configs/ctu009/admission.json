@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "kind": "final",
+  "source": {
+    "base_url": "https://mcfp.felk.cvut.cz/publicDatasets/",
+    "capture_offset": 41,
+    "labels_directory": "detailed-bidirectional-flow-labels",
+    "file_pattern": "^capture\\d{8}(-\\d+)?\\.binetflow$"
+  },
+  "scenarios": [
+    {
+      "scenario": 1,
+      "capture": 42,
+      "family": "Neris",
+      "bots": 1,
+      "flows": 2824636,
+      "botnet_percent": 1.41,
+      "normal_percent": 1.07,
+      "cc_percent": 0.03,
+      "background_percent": 97.47,
+      "role": "train"
+    },
+    {
+      "scenario": 2,
+      "capture": 43,
+      "family": "Neris",
+      "bots": 1,
+      "flows": 1808122,
+      "botnet_percent": 1.04,
+      "normal_percent": 0.5,
+      "cc_percent": 0.11,
+      "background_percent": 98.33,
+      "role": "test"
+    },
+    {
+      "scenario": 3,
+      "capture": 44,
+      "family": "Rbot",
+      "bots": 1,
+      "flows": 4710638,
+      "botnet_percent": 0.56,
+      "normal_percent": 2.48,
+      "cc_percent": 0.001,
+      "background_percent": 96.94,
+      "role": "train"
+    },
+    {
+      "scenario": 4,
+      "capture": 45,
+      "family": "Rbot",
+      "bots": 1,
+      "flows": 1121076,
+      "botnet_percent": 0.15,
+      "normal_percent": 2.25,
+      "cc_percent": 0.004,
+      "background_percent": 97.58,
+      "role": "test"
+    },
+    {
+      "scenario": 5,
+      "capture": 46,
+      "family": "Virut",
+      "bots": 1,
+      "flows": 129832,
+      "botnet_percent": 0.53,
+      "normal_percent": 3.6,
+      "cc_percent": 1.15,
+      "background_percent": 95.7,
+      "role": "train"
+    },
+    {
+      "scenario": 6,
+      "capture": 47,
+      "family": "Menti",
+      "bots": 1,
+      "flows": 558919,
+      "botnet_percent": 0.79,
+      "normal_percent": 1.34,
+      "cc_percent": 0.03,
+      "background_percent": 97.83,
+      "role": "train"
+    },
+    {
+      "scenario": 7,
+      "capture": 48,
+      "family": "Sogou",
+      "bots": 1,
+      "flows": 114077,
+      "botnet_percent": 0.03,
+      "normal_percent": 1.47,
+      "cc_percent": 0.02,
+      "background_percent": 98.47,
+      "role": "test"
+    },
+    {
+      "scenario": 8,
+      "capture": 49,
+      "family": "Murlo",
+      "bots": 1,
+      "flows": 2954230,
+      "botnet_percent": 0.17,
+      "normal_percent": 2.46,
+      "cc_percent": 2.4,
+      "background_percent": 97.32,
+      "role": "train"
+    },
+    {
+      "scenario": 9,
+      "capture": 50,
+      "family": "Neris",
+      "bots": 10,
+      "flows": 2753884,
+      "botnet_percent": 6.5,
+      "normal_percent": 1.57,
+      "cc_percent": 0.18,
+      "background_percent": 91.7,
+      "role": "validation"
+    },
+    {
+      "scenario": 10,
+      "capture": 51,
+      "family": "Rbot",
+      "bots": 10,
+      "flows": 1309791,
+      "botnet_percent": 8.11,
+      "normal_percent": 1.2,
+      "cc_percent": 0.002,
+      "background_percent": 90.67,
+      "role": "train"
+    },
+    {
+      "scenario": 11,
+      "capture": 52,
+      "family": "Rbot",
+      "bots": 3,
+      "flows": 107251,
+      "botnet_percent": 7.6,
+      "normal_percent": 2.53,
+      "cc_percent": 0.002,
+      "background_percent": 89.85,
+      "role": "validation"
+    },
+    {
+      "scenario": 12,
+      "capture": 53,
+      "family": "NSIS.ay",
+      "bots": 3,
+      "flows": 325471,
+      "botnet_percent": 0.65,
+      "normal_percent": 2.34,
+      "cc_percent": 0.007,
+      "background_percent": 96.99,
+      "role": "validation"
+    },
+    {
+      "scenario": 13,
+      "capture": 54,
+      "family": "Virut",
+      "bots": 1,
+      "flows": 1925149,
+      "botnet_percent": 2.01,
+      "normal_percent": 1.65,
+      "cc_percent": 0.06,
+      "background_percent": 96.26,
+      "role": "test"
+    }
+  ],
+  "admission": {
+    "header": [
+      "StartTime",
+      "Dur",
+      "Proto",
+      "SrcAddr",
+      "Sport",
+      "Dir",
+      "DstAddr",
+      "Dport",
+      "State",
+      "sTos",
+      "dTos",
+      "TotPkts",
+      "TotBytes",
+      "SrcBytes",
+      "Label"
+    ],
+    "internal_prefix": "147.32.0.0/16",
+    "continuity_gap_seconds": 3600,
+    "numeric_columns": [
+      "Dur",
+      "Dport",
+      "sTos",
+      "dTos",
+      "TotPkts",
+      "TotBytes",
+      "SrcBytes"
+    ],
+    "derived_columns": [
+      "DstBytes"
+    ],
+    "categorical_columns": {
+      "Proto": 16,
+      "Dir": 16,
+      "State": 32
+    },
+    "min_count": 100,
+    "chunk_rows": 500000,
+    "preprocessor_fit_rows": 2000000,
+    "label_map": {
+      "strip_prefix": "flow=",
+      "botnet_prefix": "From-Botnet",
+      "cc_token": "(^|-)CC[0-9A-Za-z]*(-|$)",
+      "normal_prefix": "From-Normal",
+      "context_prefixes": [
+        "To-Botnet",
+        "To-Normal",
+        "To-Background",
+        "From-Background",
+        "Background",
+        "Normal"
+      ],
+      "classes": {
+        "test_sentinel": -2,
+        "context": -1,
+        "normal": 0,
+        "botnet": 1,
+        "botnet_cc": 2
+      }
+    }
+  },
+  "targets": {
+    "max_length": 4096,
+    "gate_services": [
+      [
+        "udp",
+        53
+      ],
+      [
+        "tcp",
+        53
+      ],
+      [
+        "tcp",
+        80
+      ],
+      [
+        "tcp",
+        443
+      ]
+    ]
+  },
+  "runtime": {
+    "data_root": "data/raw/ctu13",
+    "admitted_root": "data/processed/ctu009/admitted",
+    "scratch_root": "data/processed/ctu009"
+  }
+}
